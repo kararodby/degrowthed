@@ -1,0 +1,63 @@
+# Every push to main: downloads the fonts, builds the handbook PDF and the
+# discussion guide template, and publishes the website.
+# One-time setup: repo Settings -> Pages -> "Build and deployment" -> Source: GitHub Actions.
+name: Build handbook & deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install WeasyPrint system libraries
+        run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Download fonts
+        run: bash scripts/fetch_fonts.sh
+
+      - name: Build discussion guide template (Word)
+        run: |
+          npm install --no-save docx@9.8.1
+          node scripts/make_template.js
+
+      - name: Build handbook PDF
+        run: python scripts/build_handbook.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
