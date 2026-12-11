@@ -353,7 +353,7 @@ p { margin: 0 0 1em; }
 }
 .def-source { font-size: 0.9rem; color: #DCCFE3; }
 .def-source a { color: var(--sun); }
-.def-lead { max-width: 780px; margin-bottom: 36px; }
+.def-lead { max-width: none; margin-bottom: 36px; }
 .keywords { margin-bottom: 36px; }
 .keywords .card { border-top: 10px solid var(--red); }
 h3.kw { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1; margin-bottom: 10px; }
