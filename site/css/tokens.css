@@ -1,0 +1,30 @@
+/* ==========================================================================
+   DegrowthEd design tokens
+   Shared by the website (site.css) AND the handbook PDF (handbook/handbook.css).
+   Change a color or font here and both update.
+   ========================================================================== */
+
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; src: url("../assets/fonts/work-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: italic; font-weight: 400; src: url("../assets/fonts/work-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; src: url("../assets/fonts/work-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; src: url("../assets/fonts/work-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 700; src: url("../assets/fonts/work-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Palette */
+  --dark: #2E1A3B;        /* plum: headings, dark bands, borders, text on yellow */
+  --dark-soft: #4E3360;   /* lighter plum */
+  --red: #E63B2E;         /* signature poster red: big blocks, bars, highlights */
+  --red-text: #C42E21;    /* the same red, darkened for small text and links */
+  --sun: #FFC53D;         /* yellow: buttons, tags, the accent on plum */
+  --sun-soft: #FFE6A6;    /* pale yellow tint for panels */
+  --cream: #FFF4E0;       /* page background */
+  --cream-deep: #F6E2CC;  /* slightly darker cream for alternating bands */
+  --ink: #201826;         /* body text */
+  --ink-soft: #52475A;    /* secondary text */
+
+  /* Type */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
