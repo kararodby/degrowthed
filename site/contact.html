@@ -8,6 +8,18 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <style>
+    /* Team cards with headshots */
+    .team-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .headshot { position: relative; width: 140px; aspect-ratio: 1; background: var(--sun-soft); border: 3px solid var(--dark); box-shadow: 6px 6px 0 var(--red); overflow: hidden; display: grid; place-items: center; }
+    .headshot span { font-family: var(--font-display); font-size: 2.6rem; color: var(--dark); }
+    .headshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .team-card h3 { margin-bottom: 2px; }
+    .team-card h3 a { color: var(--dark); text-decoration-color: var(--red); }
+    .team-card h3 a:hover { color: var(--red-text); }
+    .team-card .meta { margin-bottom: 10px; font-weight: 600; }
+    @media (max-width: 520px) { .team-card { grid-template-columns: 1fr; } .headshot { width: 120px; } }
+  </style>
 </head>
 <body>
 
@@ -45,8 +57,7 @@
             <p class="eyebrow">Starting a chapter?</p>
             <h3>Use the interest form</h3>
             <p>It's the fastest way to set up an intro call with our team.</p>
-            <!-- TODO: replace # with the New Chapter Interest Form link -->
-            <a class="btn btn-primary" href="#">New Chapter Interest Form</a>
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeioHLy4Npm53TyNu_QS_DDYN26WUhCDb8sCMyRrtvFtCNLZA/viewform?usp=publish-editor">New Chapter Interest Form</a>
           </div>
         </div>
       </div>
@@ -59,11 +70,27 @@
           <h2 class="mixed">The people behind <span class="name">Degrowth<span class="ed">Ed</span></span></h2>
           <p>A small central team experienced in degrowth and collective action, here to support chapters.</p>
         </div>
-        <!-- TODO: replace each placeholder card with a real team member. Copy a card to add more. -->
-        <div class="grid grid-3">
-          <article class="card placeholder"><h3>Name</h3><p class="meta">Role</p><p>One or two sentences about this person and what they work on.</p></article>
-          <article class="card placeholder"><h3>Name</h3><p class="meta">Role</p><p>One or two sentences about this person and what they work on.</p></article>
-          <article class="card placeholder"><h3>Name</h3><p class="meta">Role</p><p>One or two sentences about this person and what they work on.</p></article>
+        <div class="grid grid-2">
+
+          <!-- Headshot: upload the photo to site/assets/headshots/ with this exact filename. Until then, initials show. -->
+          <article class="card team-card">
+            <div class="headshot"><span>KR</span><img src="assets/headshots/Kara_R_0036_Full.jpg" alt="Kara Rodby" onerror="this.remove()"></div>
+            <div>
+              <h3><a href="https://www.linkedin.com/in/kara-rodby">Kara Rodby</a></h3>
+              <p class="meta">Founder, Lead Organizer</p>
+              <p>Kara Rodby is founder of <a href="https://lost-the-plot.com">Lost The Plot</a> and DegrowthEd.</p>
+            </div>
+          </article>
+
+          <article class="card team-card">
+            <div class="headshot"><span>JM</span><img src="assets/headshots/jm-dgi-green.jpg" alt="John Mulrow" onerror="this.remove()"></div>
+            <div>
+              <h3><a href="https://www.linkedin.com/in/johnmulrow/">John Mulrow</a></h3>
+              <p class="meta">Lead Trainer</p>
+              <p>John Mulrow is the Executive Director of the <a href="https://www.degrowthinstitute.org">Degrowth Institute (DGI)</a> and leads training for DegrowthEd.</p>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
