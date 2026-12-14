@@ -6,11 +6,11 @@ Build the DegrowthEd handbook PDF from handbook/handbook.md.
 
 Output:
     site/downloads/DegrowthEd-Handbook.pdf   (linked from the website)
-    site/downloads/DegrowthEd-Alliance-Building-Resources.pdf   (Appendix A on its own)
-    site/downloads/DegrowthEd-Discussion-Content-List.pdf       (Appendix B on its own)
+    site/downloads/DegrowthEd-Alliance-Building-Resources.pdf   (from handbook/alliance-building-resources.md)
+    site/downloads/DegrowthEd-Discussion-Content-List.pdf       (from handbook/discussion-content-list.md)
     build/handbook.html                      (the intermediate HTML, handy for debugging)
 
-The two stand-alone PDFs are cut from the same handbook.md, so they always match it.
+All three share the same styles (handbook/handbook.css).
 
 All layout lives in handbook/handbook.css (and colors/fonts in site/css/tokens.css),
 so editing the words in handbook.md never requires touching this script.
@@ -120,25 +120,17 @@ def to_html(md_text):
     return polish(md.convert(md_text))
 
 
-# Stand-alone downloads cut from the handbook: (start heading, new title, output file, text swaps)
-EXTRACTS = [
-    ("## Appendix A - ", "Alliance building and mapping resources",
-     "DegrowthEd-Alliance-Building-Resources.pdf", []),
-    ("## Appendix B - ", "Discussion group content list",
-     "DegrowthEd-Discussion-Content-List.pdf",
-     [("(see the template in Appendix C)", "(see the DegrowthEd discussion guide template)")]),
+# Stand-alone resources, each written in its own Markdown file: (source, output file)
+STANDALONE = [
+    ("alliance-building-resources.md", "DegrowthEd-Alliance-Building-Resources.pdf"),
+    ("discussion-content-list.md", "DegrowthEd-Discussion-Content-List.pdf"),
 ]
 
 
-def build_extract(md_text, start, title, filename, swaps):
-    i = md_text.index(start)
-    nxt = md_text.find("\n## ", i + 1)
-    section = md_text[i:] if nxt == -1 else md_text[i:nxt]
-    first, rest = section.split("\n", 1)
-    section = f"## {title} {{.appendix}}\n" + rest
-    for a, b in swaps:
-        section = section.replace(a, b)
-    body = mark_ed_in_headings(to_html(section))
+def build_standalone(src_name, filename):
+    meta, md_text = split_front_matter((ROOT / "handbook" / src_name).read_text(encoding="utf-8"))
+    title = meta.get("title", "DegrowthEd resource")
+    body = mark_ed_in_headings(to_html(md_text))
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="{CSS.as_uri()}">
@@ -152,6 +144,7 @@ def build_extract(md_text, start, title, filename, swaps):
 {body}
 </main></body></html>"""
     out = OUT_PDF.parent / filename
+    out.parent.mkdir(parents=True, exist_ok=True)
     HTML(string=doc, base_url=str(ROOT)).write_pdf(str(out))
     print(f"Built {out.relative_to(ROOT)}")
 
@@ -204,8 +197,8 @@ def main():
     HTML(string=doc, base_url=str(ROOT)).write_pdf(str(OUT_PDF))
     print(f"Built {OUT_PDF.relative_to(ROOT)}")
 
-    for start, title, filename, swaps in EXTRACTS:
-        build_extract(md_text, start, title, filename, swaps)
+    for src_name, filename in STANDALONE:
+        build_standalone(src_name, filename)
 
 
 if __name__ == "__main__":

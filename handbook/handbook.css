@@ -563,3 +563,6 @@ td.guide { text-align: center; font-size: 12pt; color: var(--dark); }
 .tpl-line, .tpl-hint { flex: 1; padding: 5pt 8pt; font-size: 8pt; color: #8A7F90; font-style: italic; line-height: 1.35; }
 .tpl-hint strong { color: var(--ink-soft); font-style: normal; }
 .staff-box.facil { margin-top: 0.08in; }
+table.content-list td a strong { color: var(--red-text); text-decoration: underline; }
+table.content-list td a { color: var(--red-text); font-weight: 600; font-size: 7.5pt; }
+.content p a { hyphens: manual; }

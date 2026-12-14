@@ -8,6 +8,8 @@ Website and handbook for DegrowthEd. Both are built from this one repo:
 ```
 handbook/
   handbook.md        <- the handbook text (edit this)
+  alliance-building-resources.md  <- stand-alone resource (edit this)
+  discussion-content-list.md      <- stand-alone resource (edit this)
   handbook.css       <- the PDF layout (cover, contents, page numbers, styles)
 scripts/
   build_handbook.py  <- turns handbook.md into the PDF
@@ -47,14 +49,14 @@ date: January 2027
 | `### Subsection` | A subheading (not listed in Contents) |
 | `#### Item` | A smaller heading with a red square, used for numbered points like "1. Learning by doing" |
 | `### Subsection {.in-toc}` | A subheading that *is* listed in Contents |
-| `## Appendix C - Title {.new-page .appendix}` | Starts on a new page with appendix styling. The page header shows the text before the dash ("Appendix C"). |
+| `## Title {.new-page}` | Starts the section on a new page |
 | `**bold**` / `*italic*` | **bold** / *italic* |
 | `- item` (indent 4 spaces for a sub-item) | Bullet lists |
-| `- *Example joint angle:* text` | The shaded call-out box used in Appendix A |
+| `- *Example joint angle:* text` | The call-out style used in the alliance-building resources |
 | `[link text](https://...)` | A link |
-| A table with `\|` columns (see Appendix B) | A styled table |
+| A table with `\|` columns | A styled table |
 
-`{.new-page}` works on any `##` heading if you want a section to start on a fresh page.
+The two stand-alone resources work the same way: edit their `.md` files and GitHub rebuilds their PDFs, which are linked from the Resources page.
 
 **Pasting in from Word.** If you draft in Word, convert it with pandoc (`brew install pandoc`):
 
@@ -62,7 +64,7 @@ date: January 2027
 pandoc MyDraft.docx -t gfm --wrap=none -o draft.md
 ```
 
-Then paste the result into `handbook.md` under the `---` header block, and re-add the `{.in-toc}` / `{.new-page .appendix}` tags.
+Then paste the result into `handbook.md` under the `---` header block, and re-add the `{.in-toc}` / `{.new-page}` tags.
 
 ## Changing the look
 
