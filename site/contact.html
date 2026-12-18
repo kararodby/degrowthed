@@ -13,7 +13,8 @@
     .team-card { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; align-items: start; }
     .headshot { position: relative; width: 140px; aspect-ratio: 1; background: var(--sun-soft); border: 3px solid var(--dark); box-shadow: 6px 6px 0 var(--red); overflow: hidden; display: grid; place-items: center; }
     .headshot span { font-family: var(--font-display); font-size: 2.6rem; color: var(--dark); }
-    .headshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(100%); }    .team-card h3 { margin-bottom: 2px; }
+    .headshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(100%); }
+    .team-card h3 { margin-bottom: 2px; }
     .team-card h3 a { color: var(--dark); text-decoration-color: var(--red); }
     .team-card h3 a:hover { color: var(--red-text); }
     .team-card .meta { margin-bottom: 10px; font-weight: 600; }
@@ -65,9 +66,9 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Who's behind it</p>
-          <h2 class="mixed">Meet the organizer</h2>
-          <p>DegrowthEd is organized by Kara Rodby, who works directly with students to get chapters off the ground.</p>
+          <p class="eyebrow">Team</p>
+          <h2 class="mixed">The people behind <span class="name">Degrowth<span class="ed">Ed</span></span></h2>
+          <p>DegrowthEd is organized by Kara Rodby, who works directly with students to get chapters off the ground, with guidance from John Mulrow.</p>
         </div>
         <div class="grid grid-2">
 
@@ -81,16 +82,14 @@
             </div>
           </article>
 
-          <!-- John's card (hidden for now). To bring it back, delete this line and the matching END line below.
           <article class="card team-card">
             <div class="headshot"><span>JM</span><img src="assets/headshots/jm-dgi-green.jpg" alt="John Mulrow" onerror="this.remove()"></div>
             <div>
-              <h3><a href="https://www.linkedin.com/in/johnmulrow/">John Mulrow</a></h3>
-              <p class="meta">Lead Trainer</p>
-              <p>John Mulrow is the Executive Director of the <a href="https://www.degrowthinstitute.org">Degrowth Institute (DGI)</a> and leads training for DegrowthEd.</p>
+              <h3>John Mulrow</h3>
+              <p class="meta">Advisor</p>
+              <p>John Mulrow is the Executive Director of the <a href="https://www.degrowthinstitute.org">Degrowth Institute (DGI)</a> and an advisor to DegrowthEd.</p>
             </div>
           </article>
-          END of John's card -->
 
         </div>
       </div>
